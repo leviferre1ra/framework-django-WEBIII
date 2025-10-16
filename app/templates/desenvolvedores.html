@@ -1,0 +1,17 @@
+{% extends "template.html" %}
+
+{% block titulo %}Desenvolvedores{% endblock titulo %}
+
+{% block conteudo %}
+    <h1>Desenvolvedores</h1>
+    <section>
+        {% for devs in desenvolvedores %}
+        <p>Nome: {{devs.nome}}</p>
+        <p>Função: {{devs.funcao}}</p>
+        <p>Descrição: {{devs.descricao}}</p>
+        <p>E-mail: {{devs.email}}</p>
+        <a href="{% url 'excluirDev' devs.id %}">Excluir</a>
+        <br><br>
+        {% endfor %}
+    </section>    
+{% endblock %}
